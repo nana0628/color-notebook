@@ -1,0 +1,180 @@
+/* ---------- ページヘッダー ---------- */
+.page-head {
+  margin-bottom: 18px;
+}
+
+.page-head h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.page-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- R値ジャンプナビ ---------- */
+.r-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 28px;
+  position: sticky;
+  top: var(--header-height);
+  background: var(--bg);
+  padding: 10px 0;
+  z-index: 5;
+}
+
+.r-jump-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.r-jump-btn:hover {
+  border-color: #C9C6C1;
+  background: var(--accent-soft);
+}
+
+.r-jump-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(20, 18, 15, 0.1);
+}
+
+/* ---------- セクション ---------- */
+.r-section {
+  margin-bottom: 40px;
+  scroll-margin-top: calc(var(--header-height) + 56px);
+}
+
+.r-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.r-section-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(20, 18, 15, 0.08);
+  flex-shrink: 0;
+}
+
+.r-section-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.r-section-title .r-value {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 12.5px;
+  margin-left: 6px;
+}
+
+/* ---------- 6x6 グリッド ---------- */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.swatch-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.swatch-tile:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 18, 15, 0.08);
+  border-color: #D8D5D0;
+}
+
+.swatch-tile-color {
+  aspect-ratio: 2 / 1;
+  width: 100%;
+}
+
+.swatch-tile-code {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 10.5px;
+  text-align: center;
+  padding: 4px 2px;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- コピー完了トースト ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ================= レスポンシブ ================= */
+
+@media (max-width: 720px) {
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .swatch-grid {
+    gap: 6px;
+  }
+
+  .swatch-tile-code {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .swatch-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .r-jump-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}

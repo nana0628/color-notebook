@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB・HEX変換 | Color Notebook</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/convert.css">
+</head>
+<body>
+
+  <!-- ヘッダー(PC/モバイル共通、常にハンバーガー表示) -->
+  <header class="app-header">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開閉">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="header-logo">
+      <img src="img/icon_notebook.png" alt="" class="logo-icon">
+      <span>Color Notebook</span>
+    </a>
+  </header>
+
+  <!-- オーバーレイ(サイドバー開いた時の背景) -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <div class="nav-group">
+          <a href="index.html" class="nav-item">
+            <img src="img/icon_home.png" alt="" class="nav-icon">
+            ホーム
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を見る</p>
+          <a href="namecolor.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            ネームカラー
+          </a>
+          <a href="websafe.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            Webセーフカラー
+          </a>
+          <a href="wheel.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            色相環図＆カラーピッカー
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を作る</p>
+          <a href="palette.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            カラーパレット
+          </a>
+          <a href="convert.html" class="nav-item is-active">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            HEX・RGB・HSL変換
+          </a>
+          <a href="gradation.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            グラデーション
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- メインエリア -->
+    <main class="main">
+      <div class="page-head">
+        <h1>RGB・HEX変換</h1>
+        <p class="page-sub">HEX・RGB・HSLは相互に連動。いずれかを編集すると他が自動更新される。</p>
+      </div>
+
+      <div class="preview-block">
+        <div class="preview-swatch" id="previewSwatch"></div>
+      </div>
+
+      <div class="convert-form">
+
+        <div class="field-group">
+          <label class="field-label" for="hexInput">HEX</label>
+          <div class="field-row">
+            <span class="field-prefix">#</span>
+            <input type="text" id="hexInput" class="field-input" maxlength="6" spellcheck="false" autocomplete="off">
+            <button id="hexButton" class="copy-btn" data-copy-target="hex" aria-label="HEXをコピー">コピー</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">RGB</label>
+          <div class="field-row field-row-triple">
+            <div class="sub-field">
+              <span class="sub-label">R</span>
+              <input type="number" id="rInput" class="field-input" min="0" max="255">
+            </div>
+            <div class="sub-field">
+              <span class="sub-label">G</span>
+              <input type="number" id="gInput" class="field-input" min="0" max="255">
+            </div>
+            <div class="sub-field">
+              <span class="sub-label">B</span>
+              <input type="number" id="bInput" class="field-input" min="0" max="255">
+            </div>
+            <button class="copy-btn" data-copy-target="rgb" aria-label="RGBをコピー">コピー</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">HSL</label>
+          <div class="field-row field-row-triple">
+            <div class="sub-field">
+              <span class="sub-label">H</span>
+              <input type="number" id="hInput" class="field-input" min="0" max="360">
+            </div>
+            <div class="sub-field">
+              <span class="sub-label">S</span>
+              <input type="number" id="sInput" class="field-input" min="0" max="100">
+            </div>
+            <div class="sub-field">
+              <span class="sub-label">L</span>
+              <input type="number" id="lInput" class="field-input" min="0" max="100">
+            </div>
+            <button class="copy-btn" data-copy-target="hsl" aria-label="HSLをコピー">コピー</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- コピー完了トースト -->
+      <div class="toast" id="toast">コピーしました</div>
+    </main>
+  </div>
+
+<script src="js/script.js"></script>
+<script src="js/convert.js"></script>
+</body>
+</html>

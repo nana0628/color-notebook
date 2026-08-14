@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カラーパレット | Color Notebook</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/palette.css">
+</head>
+<body>
+
+  <!-- ヘッダー(PC/モバイル共通、常にハンバーガー表示) -->
+  <header class="app-header">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開閉">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="header-logo">
+      <img src="img/icon_notebook.png" alt="" class="logo-icon">
+      <span>Color Notebook</span>
+    </a>
+  </header>
+
+  <!-- オーバーレイ(サイドバー開いた時の背景) -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <div class="nav-group">
+          <a href="index.html" class="nav-item">
+            <img src="img/icon_home.png" alt="" class="nav-icon">
+            ホーム
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を見る</p>
+          <a href="namecolor.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            ネームカラー
+          </a>
+          <a href="websafe.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            Webセーフカラー
+          </a>
+          <a href="wheel.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            色相環図＆カラーピッカー
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を作る</p>
+          <a href="palette.html" class="nav-item is-active">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            カラーパレット
+          </a>
+          <a href="convert.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            HEX・RGB・HSL変換
+          </a>
+          <a href="gradation.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            グラデーション
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- メインエリア -->
+    <main class="main">
+      <div class="page-head">
+        <h1>カラーパレット</h1>
+        <p class="page-sub">基準色と配色ルールから、組み合わせを自動で作成。</p>
+      </div>
+
+      <!-- 設定エリア -->
+      <div class="control-panel">
+
+        <div class="control-row">
+          <div class="control-field">
+            <label class="control-label" for="baseHexInput">基準色</label>
+            <div class="base-color-row">
+              <label class="base-color-swatch" for="baseColorPicker">
+                <input type="color" id="baseColorPicker" value="#5d8aa8">
+              </label>
+              <div class="hex-field">
+                <span class="hex-prefix">#</span>
+                <input type="text" id="baseHexInput" class="hex-input" maxlength="6" spellcheck="false" autocomplete="off" value="5d8aa8">
+              </div>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="ruleSelect">配色ルール</label>
+            <select id="ruleSelect" class="rule-select">
+              <option value="monochromatic">モノクロマティック</option>
+              <option value="shade">シェード</option>
+              <option value="tint">ティント</option>
+              <option value="analogous">アナロガス(類似色)</option>
+              <option value="diad">ダイアード(2色)</option>
+              <option value="splitComplementary">スプリットコンプリメンタリー(3色)</option>
+              <option value="triad">トライアード(3色)</option>
+              <option value="tetrad">テトラード(4色)</option>
+              <option value="pentad">ペンタード(5色)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-field count-field" id="countField">
+            <label class="control-label" for="countSlider">
+              色数 <span id="countValue">4</span>
+            </label>
+            <input type="range" id="countSlider" min="2" max="5" value="4" step="1" class="count-slider">
+          </div>
+
+          <button class="save-btn" id="saveBtn">
+            <img src="img/icon_favorite.png" alt="お気に入り" class="save-icon">
+            このパレットをお気に入りに保存
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 生成されたパレット -->
+      <div class="palette-strip" id="paletteStrip"></div>
+
+      <!-- お気に入り一覧 -->
+      <section class="favorites-section">
+        <h2 class="section-title">保存したパレット</h2>
+        <div class="favorites-grid" id="favoritesGrid">
+          <p class="favorites-empty" id="favoritesEmpty">まだ保存したパレットはありません。</p>
+        </div>
+      </section>
+
+      <!-- コピー完了トースト -->
+      <div class="toast" id="toast">コピーしました</div>
+    </main>
+  </div>
+
+<script src="js/script.js"></script>
+<script src="js/palette.js"></script>
+</body>
+</html>

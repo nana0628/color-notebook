@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色相環図・カラーピッカー | Color Notebook</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/wheel.css">
+<link rel="stylesheet" href="css/picker.css">
+</head>
+<body>
+
+  <!-- ヘッダー(PC/モバイル共通、常にハンバーガー表示) -->
+  <header class="app-header">
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開閉">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="header-logo">
+      <img src="img/icon_notebook.png" alt="" class="logo-icon">
+      <span>Color Notebook</span>
+    </a>
+  </header>
+
+  <!-- オーバーレイ(サイドバー開いた時の背景) -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="layout">
+
+    <!-- サイドバー -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <div class="nav-group">
+          <a href="index.html" class="nav-item">
+            <img src="img/icon_home.png" alt="" class="nav-icon">
+            ホーム
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を見る</p>
+          <a href="namecolor.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            ネームカラー
+          </a>
+          <a href="websafe.html" class="nav-item">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            Webセーフカラー
+          </a>
+          <a href="wheel.html" class="nav-item is-active">
+            <img src="img/icon_search.png" alt="" class="nav-icon">
+            色相環図＆カラーピッカー
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">色を作る</p>
+          <a href="palette.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            カラーパレット
+          </a>
+          <a href="convert.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            HEX・RGB・HSL変換
+          </a>
+          <a href="gradation.html" class="nav-item">
+            <img src="img/icon_brush.png" alt="" class="nav-icon">
+            グラデーション
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- メインエリア -->
+    <main class="main">
+      <div class="page-head">
+        <h1>色を選ぶ</h1>
+        <p class="page-sub">色相環図、またはカラーピッカーから色を選択。</p>
+      </div>
+
+      <!-- タブ切り替え -->
+      <div class="tab-switch" role="tablist">
+        <button class="tab-btn is-active" data-tab="wheel" role="tab" aria-selected="true">色相環図</button>
+        <button class="tab-btn" data-tab="picker" role="tab" aria-selected="false">カラーピッカー</button>
+      </div>
+
+      <!-- 色相環図タブ -->
+      <div class="tab-panel is-active" data-panel="wheel">
+        <p class="tab-desc">円の角度で色相、中心からの距離で彩度を選択。明度はスライダーで調整。</p>
+
+        <div class="wheel-area">
+          <div class="wheel-control">
+            <div class="wheel-canvas-wrap" id="wheelCanvasWrap">
+              <canvas id="colorWheel" class="wheel-canvas" width="400" height="400"></canvas>
+              <div class="wheel-marker" id="wheelMarker" aria-hidden="true"></div>
+            </div>
+
+            <div class="lightness-control">
+              <label class="lightness-label" for="lightnessSlider">
+                明度 <span id="lightnessValue">50</span>
+              </label>
+              <input type="range" id="lightnessSlider" class="lightness-slider" min="0" max="100" value="50" step="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-swatch" id="wheelInfoSwatch"></div>
+          <div class="info-details">
+            <div class="info-row">
+              <span class="info-label">HEX</span>
+              <span class="info-value code-cell" id="wheelInfoHex" data-copy="">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">RGB</span>
+              <span class="info-value code-cell" id="wheelInfoRgb" data-copy="">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- カラーピッカータブ -->
+      <div class="tab-panel" data-panel="picker">
+        <p class="tab-desc">プレビューをタップして色を選択。</p>
+
+        <div class="picker-area">
+          <label class="picker-box" for="colorInput">
+            <input type="color" id="colorInput" class="picker-input" value="#5d8aa8">
+            <span class="picker-hint">タップして色を選択</span>
+          </label>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-row">
+            <span class="info-label">HEX</span>
+            <span class="info-value code-cell" id="pickerInfoHex" data-copy="">#5d8aa8</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">RGB</span>
+            <span class="info-value code-cell" id="pickerInfoRgb" data-copy="">rgb(93, 138, 168)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- コピー完了トースト -->
+      <div class="toast" id="toast">コピーしました</div>
+    </main>
+  </div>
+
+<script src="js/script.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/picker.js"></script>
+<script src="js/tabs.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* ---------- ページヘッダー ---------- */
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.page-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- カラープレビュー ---------- */
+.preview-block {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.preview-swatch {
+  width: 100%;
+  max-width: 480px;
+  height: 140px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(20, 18, 15, 0.08);
+  background: #5d8aa8;
+  box-shadow: 0 1px 3px rgba(20, 18, 15, 0.06);
+}
+
+/* ---------- フォーム全体 ---------- */
+.convert-form {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- HEX入力(#プレフィックス付き) ---------- */
+.field-prefix {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.field-input {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 15px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: var(--bg);
+  width: 100%;
+  min-width: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.field-input.is-invalid {
+  border-color: #D97757;
+}
+
+#hexInput.field-input {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* ---------- RGB / HSL の3分割入力 ---------- */
+.field-row-triple {
+  flex-wrap: nowrap;
+}
+
+.sub-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sub-label {
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  width: 12px;
+}
+
+.sub-field .field-input {
+  padding: 9px 6px;
+  text-align: center;
+}
+
+.field-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ---------- コピーボタン ---------- */
+.copy-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+#hexButton.copy-btn {
+  flex: 0 10px;
+}
+
+.copy-btn:hover {
+  background: #E4ECF0;
+  border-color: #C9C6C1;
+}
+
+.copy-btn:active {
+  background: #D9E3E8;
+}
+
+/* ---------- コピー完了トースト ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ================= レスポンシブ ================= */
+
+@media (max-width: 720px) {
+  .page-head h1 {
+    font-size: 19px;
+  }
+
+  .preview-swatch {
+    height: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row-triple {
+    flex-wrap: wrap;
+  }
+
+  .sub-field {
+    min-width: calc(33% - 5px);
+  }
+
+  .copy-btn {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .sub-label {
+    width: 10px;
+    font-size: 11px;
+  }
+}
